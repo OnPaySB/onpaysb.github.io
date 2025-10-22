@@ -68,6 +68,102 @@ if (hash_equals($webhook_token, $data['token'])) {
 }
 ?&gt;
 </code></pre>
+<p><br></p>
+<h2>Example Data</h2>
+<hr />
+<p>The following code is example data for the webhook request.</p>
+<pre>
+    <code class="language-json">
+    {
+        "token": "your token here",
+        "event_type": "sale.confirmed",
+        "sale": {
+            "id": 0,
+            "uid": "asd",
+            "form_id": 3,
+            "client_fullname": "Client Name",
+            "client_email": "client@email.address",
+            "client_phone_number": null,
+            "client_address_type": "detailed",
+            "client_address": null,
+            "client_address_line_1": null,
+            "client_address_line_2": null,
+            "client_address_line_3": null,
+            "client_address_line_4": null,
+            "client_address_code": null,
+            "client_address_city": null,
+            "client_address_state": null,
+            "client_address_country": null,
+            "extra_field_1": null,
+            "extra_field_2": null,
+            "extra_field_3": null,
+            "products": [
+                {
+                    "id": 1,
+                    "code": "P001",
+                    "name": "Product Name",
+                    "value_type": "fixed",
+                    "price_type": "progressive",
+                    "price": "2000.00",
+                    "commission": "1.00",
+                    "weight": "0.500",
+                    "quantity": 1,
+                    "subtotal_price": "2000.00",
+                    "subtotal_commission": "1.00",
+                    "subtotal_weight": "0.500"
+                }
+            ],
+            "coupon_code": null,
+            "coupon_type": null,
+            "coupon_effect": null,
+            "coupon_value": "0.00",
+            "shipping_enabled": true,
+            "shipping_region": null,
+            "shipping_courier": null,
+            "shipping_tracking_code": null,
+            "shipping_status": 0,
+            "tax_name": "sst",
+            "tax_registration_number": "abc123",
+            "tax_rate": "8.00",
+            "tax_type": "exclusive",
+            "tax_include_shipping_cost": true,
+            "payment_method": "banks",
+            "payment_bank_name": "Maybank",
+            "payment_bank_channel": "ob",
+            "payment_at": "2025-07-21 12:00:55",
+            "payment_note": null,
+            "payment_proof": null,
+            "payment_gateway_log": [
+            ],
+            "invoice_number": "13",
+            "invoice_date": "2025-07-21",
+            "invoice_filename": "https://test.onpay.my/order/invoice/invoice-0123456789.pdf",
+            "total_quantity": 1,
+            "total_price": "2000.00",
+            "total_commission": "1.00",
+            "total_weight": "0.500",
+            "discount_amount": "0.00",
+            "shipping_cost": "0.00",
+            "tax_amount": "160.00",
+            "total_amount_before_rounding_adjustment": "2160.00",
+            "rounding_adjustment": 0,
+            "total_amount": "2160.00",
+            "handling_charge": "0.00",
+            "type": "product",
+            "method": "direct",
+            "status": 0,
+            "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/528.12 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/528.12",
+            "ip_address": "10.20.30.40",
+            "agent_id": 0,
+            "agent_username": null,
+            "commission_status": 0,
+            "confirmed_at": "2025-02-29T12:01:14+08:00",
+            "created_at": "2025-02-29T12:01:14+08:00",
+            "updated_at": "2025-02-29T12:01:14+08:00"
+        }
+    }
+    </code>
+</pre>
 </div>
 <!-- JavaScript -->
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
