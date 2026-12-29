@@ -3,7 +3,7 @@
 ## Introduction
 ---
 
-The webhook will send HTTP POST request to the specified URL. Each order form can be set with their own unique webhook URL.
+The webhook will send HTTP POST request to the specified URL. Each order form or prospect form can be set with their own unique webhook URL.
 
 A webhook request will contain data in JSON format with `application/json` header. A webhook request will always contain `token` and `event_type` fields.
 
@@ -29,6 +29,9 @@ Data will be sent to the webhook URL when a sale record is confirmed.
 ### `sale.canceled`
 Data will be sent to the webhook URL when a confirmed sale record is canceled.
 
+### `prospect.created`
+Data will be sent to the webhook URL when a prospect form is submitted. If the prospect already exists in the same group, the existing record will be updated and the `id` remains the same.
+
 <br>
 
 ## Code Example
@@ -48,6 +51,8 @@ if (hash_equals($webhook_token, $data['token'])) {
     } elseif ($data['event_type'] === 'sale.confirmed') {
         # Do your process here
     } elseif ($data['event_type'] === 'sale.canceled') {
+        # Do your process here
+    } elseif ($data['event_type'] === 'prospect.created') {
         # Do your process here
     }
 }
@@ -148,6 +153,26 @@ The following code is example data for the webhook request.
         "confirmed_at": "2025-02-29T12:01:14+08:00",
         "created_at": "2025-02-29T12:01:14+08:00",
         "updated_at": "2025-02-29T12:01:14+08:00"
+    }
+}
+```
+
+Example data for `prospect.created`:
+
+```json
+{
+    "token": "your token here",
+    "event_type": "prospect.created",
+    "prospect": {
+        "id": 123,
+        "group_id": 5,
+        "group_name": "Prospect Group Name",
+        "name": "Prospect Name",
+        "email": "prospect@email.address",
+        "phone_number": "60123456789",
+        "extra_field_1": "",
+        "extra_field_2": "",
+        "extra_field_3": ""
     }
 }
 ```
